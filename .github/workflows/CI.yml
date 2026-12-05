@@ -77,12 +77,11 @@ jobs:
         if: ${{ env.run-build == 'true' }}
         run:
           |
-          #declare -a required_libs=("https://github.com/matthias-bs/BresserWeatherSensorReceiver.git"
           declare -a required_libs=(
             "BresserWeatherSensorReceiver@0.44.0"
             "RadioLib@8.0.0"
             "LoRa Serialization@3.3.1"
-            "OneWireNg@0.14.1"
+            "OneWireNg@0.14.2"
             "DallasTemperature@4.0.6"
             "NimBLE-Arduino@2.6.0"
             "ATC_MiThermometer@0.5.3"
@@ -105,9 +104,9 @@ jobs:
           |
           arduino-cli core update-index ${{ format('{0}', steps.prep.outputs.index-url) }}
           core_package="${{ format('{0}:{1}', steps.split.outputs._0, steps.split.outputs._1) }}"
-          if [[ "$core_package" == "esp32:esp32" ]]; then
-            core_package="${core_package}@3.3.13"
-          fi
+          #if [[ "$core_package" == "esp32:esp32" ]]; then
+          #  core_package="${core_package}@3.3.13"
+          #fi
           arduino-cli core install "$core_package" ${{ format('{0}', steps.prep.outputs.index-url) }}
 
       - name: Checkout repository
